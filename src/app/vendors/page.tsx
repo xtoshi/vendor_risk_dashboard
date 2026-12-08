@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { Header } from '@/components/layout';
 import { VendorTable } from '@/components/vendors';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,6 +20,7 @@ import {
 type RiskFilter = RiskLevel | 'All';
 
 export default function VendorsPage() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [riskFilter, setRiskFilter] = useState<RiskFilter>('All');
   const summary = getMockVendorSummary();
@@ -38,7 +40,7 @@ export default function VendorsPage() {
   }, [searchQuery, riskFilter]);
 
   const handleVendorClick = (vendor: Vendor) => {
-    console.log('Vendor clicked:', vendor);
+    router.push(`/vendors/${vendor.id}`);
   };
 
   const riskFilters: { label: string; value: RiskFilter; count: number }[] = [
