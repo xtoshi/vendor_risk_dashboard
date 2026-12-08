@@ -10,6 +10,7 @@ import {
   Building2,
   Shield,
   FileCheck,
+  FileWarning,
   Settings,
   AlertTriangle,
 } from 'lucide-react';
@@ -34,6 +35,11 @@ const navigation = [
     name: 'Compliance',
     href: '/compliance',
     icon: FileCheck,
+  },
+  {
+    name: 'Evidence Gaps',
+    href: '/evidence-gaps',
+    icon: FileWarning,
   },
 ];
 
