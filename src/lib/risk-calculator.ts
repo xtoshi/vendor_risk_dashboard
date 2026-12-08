@@ -5,7 +5,9 @@ import type {
   RiskLevel,
 } from '@/types/vendor';
 
-const REQUIRED_CERTIFICATIONS: ComplianceCertification[] = ['SOC2', 'ISO27001'];
+// Shared with gap detection (src/lib/evidence-gaps.ts); values are part of the
+// risk calculation contract and must not change.
+export const REQUIRED_CERTIFICATIONS: ComplianceCertification[] = ['SOC2', 'ISO27001'];
 
 const CERTIFICATION_WEIGHTS: Record<ComplianceCertification, number> = {
   'SOC2': 25,
@@ -20,8 +22,8 @@ const RISK_THRESHOLDS = {
   MEDIUM: 30,
 } as const;
 
-const ASSESSMENT_STALE_DAYS = 365;
-const ASSESSMENT_WARNING_DAYS = 180;
+export const ASSESSMENT_STALE_DAYS = 365;
+export const ASSESSMENT_WARNING_DAYS = 180;
 
 export function calculateRiskLevel(input: RiskCalculationInput): RiskCalculationResult {
   const riskFactors: string[] = [];
